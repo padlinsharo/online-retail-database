@@ -1,0 +1,25 @@
+-- Run schema.sql first; these sample records assume a fresh schema/IDs starting at 1.
+INSERT INTO customer(full_name,email,phone) VALUES ('Arun Kumar','arun@example.com','9876543210');
+INSERT INTO customer(full_name,email,phone) VALUES ('Priya S','priya@example.com','9876543211');
+INSERT INTO customer(full_name,email,phone) VALUES ('Rahul M','rahul@example.com','9876543212');
+INSERT INTO address(customer_id,address_line1,city,state,postal_code,country) VALUES (1,'12 Lake View Road','Chennai','Tamil Nadu','600042','India');
+INSERT INTO address(customer_id,address_line1,city,state,postal_code,country) VALUES (2,'45 Park Street','Bengaluru','Karnataka','560001','India');
+INSERT INTO address(customer_id,address_line1,city,state,postal_code,country) VALUES (3,'8 Market Road','Coimbatore','Tamil Nadu','641001','India');
+INSERT INTO category(category_name,category_description) VALUES ('Electronics','Electronic devices and accessories');
+INSERT INTO category(category_name,category_description) VALUES ('Books','Printed books and study material');
+INSERT INTO category(category_name,category_description) VALUES ('Home','Useful home products');
+INSERT INTO product(category_id,product_name,description,price,stock_quantity) VALUES (1,'Wireless Mouse','Wireless computer mouse',599,40);
+INSERT INTO product(category_id,product_name,description,price,stock_quantity) VALUES (1,'USB Keyboard','USB keyboard',799,25);
+INSERT INTO product(category_id,product_name,description,price,stock_quantity) VALUES (2,'SQL Basics','Introduction to SQL book',350,50);
+INSERT INTO product(category_id,product_name,description,price,stock_quantity) VALUES (3,'Water Bottle','Reusable water bottle',249,60);
+INSERT INTO orders(customer_id,address_id,order_status) VALUES (1,1,'PLACED');
+INSERT INTO orders(customer_id,address_id,order_status) VALUES (2,2,'PROCESSING');
+INSERT INTO orders(customer_id,address_id,order_status) VALUES (3,3,'DELIVERED');
+INSERT INTO order_item(order_id,product_id,quantity,unit_price) VALUES (1,1,2,599);
+INSERT INTO order_item(order_id,product_id,quantity,unit_price) VALUES (1,3,1,350);
+INSERT INTO order_item(order_id,product_id,quantity,unit_price) VALUES (2,2,1,799);
+INSERT INTO order_item(order_id,product_id,quantity,unit_price) VALUES (3,4,2,249);
+INSERT INTO payment(order_id,payment_method,amount,payment_status,transaction_reference) VALUES (1,'UPI',1548,'SUCCESS','TXN-001');
+INSERT INTO payment(order_id,payment_method,amount,payment_status,transaction_reference) VALUES (2,'CARD',799,'PENDING','TXN-002');
+INSERT INTO payment(order_id,payment_method,amount,payment_status,transaction_reference) VALUES (3,'CASH_ON_DELIVERY',498,'SUCCESS','TXN-003');
+COMMIT;
